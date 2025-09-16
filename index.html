@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的公开日历</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="一个简洁的个人公开日历页面，基于 Google Calendar 嵌入。">
+</head>
+<body>
+  <header>
+    <h1>我的公开日历</h1>
+    <p class="subtitle">下面显示的是我公开分享的日程。若你看不到，请联系我或刷新页面。</p>
+  </header>
+
+  <!-- ✅ 替换 YOUR_CALENDAR_ID 与 YOUR_TIMEZONE 后即可使用。
+       例如：YOUR_CALENDAR_ID = yourname@gmail.com 或 以 @group.calendar.google.com 结尾的 ID
+       例如：YOUR_TIMEZONE = America/New_York（请使用 IANA 时区字符串） -->
+  <section class="calendar-wrapper">
+    <iframe
+      id="gcal"
+      src="https://calendar.google.com/calendar/embed?height=700&wkst=1&bgcolor=%23ffffff&ctz=YOUR_TIMEZONE&src=YOUR_CALENDAR_ID&color=%233F51B5&showTitle=0&showCalendars=0&showTabs=1&showPrint=0&showDate=1&showNav=1"
+      style="border:0"
+      width="100%"
+      height="700"
+      frameborder="0"
+      scrolling="no">
+    </iframe>
+  </section>
+
+  <footer>
+    <p>© <span id="year"></span> 我的公开日历 · <a href="README.html">使用说明</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

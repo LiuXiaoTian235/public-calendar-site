@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使用说明 · 公开个人日历网站</title>
+  <link rel="stylesheet" href="styles.css">
+  <style> main { max-width: 900px; margin: 24px auto; padding: 0 16px; background: #fff; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.06); }
+  main h1 { padding: 20px 20px 0; margin: 0; }
+  main section { padding: 0 20px 20px; }
+  code, pre { background: #f4f5f7; border-radius: 6px; padding: 2px 6px; }
+  pre { padding: 10px; overflow:auto; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>使用说明：如何把你的个人日历做成公开网站</h1>
+    <section>
+      <p>你已经拥有一个可部署的最小化模板。按如下步骤：公开你的 Google 日历 → 替换 <code>index.html</code> 里的参数 → 部署到 GitHub Pages/Netlify/Vercel 即可。</p>
+      <h2>1. 在 Google Calendar 将日历设为公开</h2>
+      <ol>
+        <li>进入 Google Calendar → 找到目标日历 →“设置和共享”</li>
+        <li>勾选“对公众可用”，可选仅公开“忙/闲”</li>
+        <li>复制“Calendar ID”，备用</li>
+      </ol>
+      <h2>2. 修改 iframe 参数</h2>
+      <pre><code>&lt;iframe src="https://calendar.google.com/calendar/embed?height=700&amp;wkst=1&amp;bgcolor=%23ffffff&amp;ctz=YOUR_TIMEZONE&amp;src=YOUR_CALENDAR_ID&amp;color=%233F51B5&amp;showTitle=0&amp;showCalendars=0&amp;showTabs=1&amp;showPrint=0&amp;showDate=1&amp;showNav=1"&gt;&lt;/iframe&gt;</code></pre>
+      <p>替换 <code>YOUR_CALENDAR_ID</code> 与 <code>YOUR_TIMEZONE</code>（例如 <code>America/New_York</code>）。</p>
+      <h2>3. 部署</h2>
+      <ul>
+        <li>GitHub Pages：Settings → Pages → 选择 main 分支</li>
+        <li>或使用 Netlify/Vercel/Cloudflare Pages 一键部署</li>
+      </ul>
+      <h2>4. 进阶与隐私</h2>
+      <ul>
+        <li>可用多个 <code>src=</code> 参数叠加多日历，并用 <code>color=</code> 设置颜色</li>
+        <li>注意隐私，建议把不希望公开的事件放到另一只读不可见的日历</li>
+      </ul>
+      <p>模板更新于：2025-09-16</p>
+    </section>
+  </main>
+</body>
+</html>
